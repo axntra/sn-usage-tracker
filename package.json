@@ -1,0 +1,59 @@
+{
+  "name": "@consult-ems/sn-usage-tracker",
+  "version": "1.0.0",
+  "description": "ServiceNow spoke usage tracking - records action executions, payloads, response times, and authentication per instance, with fluent generation CLI",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "bin": {
+    "sn-usage-tracker": "./bin/sn-usage-tracker.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./tracker": {
+      "import": "./dist/esm/tracker/index.js",
+      "require": "./dist/cjs/tracker/index.js",
+      "types": "./dist/types/tracker/index.d.ts"
+    },
+    "./generate": {
+      "import": "./dist/esm/generate/index.js",
+      "require": "./dist/cjs/generate/index.js",
+      "types": "./dist/types/generate/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "test": "jest"
+  },
+  "keywords": [
+    "servicenow",
+    "usage-tracking",
+    "spoke",
+    "telemetry",
+    "now-sdk",
+    "cli"
+  ],
+  "author": "EMS Consulting",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
